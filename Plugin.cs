@@ -1,4 +1,5 @@
 ﻿using AtomicropsAP.Archipelago;
+using AtomicropsAP.Hooks;
 using AtomicropsAP.Utils;
 using BepInEx;
 using BepInEx.Logging;
@@ -18,12 +19,16 @@ namespace AtomicropsAP
         public static ManualLogSource BepinLogger;
         public static ArchipelagoClient ArchipelagoClient;
 
+        public static SaveDataHooks SaveDataHooks;
+
         private void Awake()
         {
             // Plugin startup logic
             BepinLogger = Logger;
             ArchipelagoClient = new ArchipelagoClient();
             ArchipelagoConsole.Awake();
+
+            SaveDataHooks = new SaveDataHooks();
 
             ArchipelagoConsole.LogMessage($"{ModDisplayInfo} loaded!");
         }

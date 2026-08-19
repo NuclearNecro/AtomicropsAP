@@ -20,6 +20,13 @@ namespace AtomicropsAP
         public static ArchipelagoClient ArchipelagoClient;
 
         public static SaveDataHooks SaveDataHooks;
+        public static YearHook YearHook;
+
+        public static void Log(string message, bool logToAP = true)
+        {
+            BepinLogger.LogInfo(message);
+            ArchipelagoConsole.LogMessage(message);
+        }
 
         private void Awake()
         {
@@ -29,8 +36,76 @@ namespace AtomicropsAP
             ArchipelagoConsole.Awake();
 
             SaveDataHooks = new SaveDataHooks();
+            YearHook = new YearHook();
 
             ArchipelagoConsole.LogMessage($"{ModDisplayInfo} loaded!");
+        }
+        private void Update()
+        {
+#if DEBUG
+            if (UnityEngine.Input.GetKeyDown(KeyCode.F1)) 
+            {
+                Atomicrops.Game.GameState.GameStateManager.GoToTown();
+            }
+
+            if (UnityEngine.Input.GetKeyDown(KeyCode.F2))
+            {
+                Atomicrops.Game.GameState.GameStateManager.GoToFarmForFinalBoss();
+            }
+
+            if (Input.GetKeyDown(KeyCode.Alpha1))
+            {
+                SaveDataHooks.TractorShopUnlocked = !SaveDataHooks.TractorShopUnlocked;
+                Log($"Tractor Shop {SaveDataHooks.TractorShopUnlocked}");
+                if (SaveDataHooks.TractorShopInstance)
+                {
+                    SaveDataHooks.TractorShopInstance.Stock();
+                }
+            }
+#endif      
+            if (Input.GetKeyDown(KeyCode.Alpha2))
+            {
+                SaveDataHooks.GardeningShopUnlocked = !SaveDataHooks.GardeningShopUnlocked;
+                Log($"Gardening Shop {SaveDataHooks.GardeningShopUnlocked}");
+                if (SaveDataHooks.GardeningShopInstance) 
+                {
+                    SaveDataHooks.GardeningShopInstance.Stock();
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.Alpha3))
+            {
+                SaveDataHooks.GunShopUnlocked = !SaveDataHooks.GunShopUnlocked;
+                Log($"Gun Shop {SaveDataHooks.GunShopUnlocked}");
+                if (SaveDataHooks.GunShopInstance)
+                {
+                    SaveDataHooks.GunShopInstance.Stock();
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.Alpha4))
+            {
+                SaveDataHooks.MedicalShopUnlocked = !SaveDataHooks.MedicalShopUnlocked;
+                Log($"Medical Shop {SaveDataHooks.MedicalShopUnlocked}");
+                if (SaveDataHooks.MedicalShopInstance)
+                {
+                    SaveDataHooks.MedicalShopInstance.Stock();
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.Alpha5))
+            {
+                SaveDataHooks.EligibleShopUnlocked = !SaveDataHooks.EligibleShopUnlocked;
+                Log($"Eligible Shop {SaveDataHooks.EligibleShopUnlocked}");
+                if (SaveDataHooks.EligibleShopUpperInstance)
+                {
+                    SaveDataHooks.EligibleShopUpperInstance.OnEnable();
+                }
+                if (SaveDataHooks.EligibleShopLowerInstance)
+                {
+                    SaveDataHooks.EligibleShopLowerInstance.OnEnable();
+                }
+            }
         }
 
         private void OnGUI()

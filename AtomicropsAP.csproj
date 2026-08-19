@@ -50,6 +50,9 @@
       <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Atomicrops\Atomicrops_Data\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Atomicrops\Atomicrops_Data\Managed\Assembly-CSharp-firstpass.dll</HintPath>
+    </Reference>
     <Reference Include="MMHOOK_Assembly-CSharp">
       <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Atomicrops\BepInEx\plugins\MMHOOK\Managed\MMHOOK_Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
